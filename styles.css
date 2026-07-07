@@ -338,10 +338,35 @@ a.topbar__item:hover { color: #fff; }
   .nav__menu.is-open { transform: scaleY(1); opacity: 1; pointer-events: auto; }
   .nav__menu > li > a { padding: .8rem 1rem; }
   .nav__cta { margin: .4rem 0 0; }
-  .cards, .partners, .footer__grid, .stats__grid { grid-template-columns: 1fr; }
-  .stat { border-right: 0; }
+  .cards, .partners, .footer__grid { grid-template-columns: 1fr; }
   .contact__list li { grid-template-columns: 1fr; gap: .1rem; }
   .footer__bottom { justify-content: flex-start; }
+
+  /* Tighter section rhythm on phones */
+  .section { padding: 3.4rem 0; }
+  .section__head { margin-bottom: 2rem; }
+
+  /* Hero */
+  .hero__content { padding: 3.4rem 0 3rem; }
+  .hero__title { font-size: clamp(2.3rem, 10.5vw, 3.1rem); }
+  .hero__title br { display: none; }        /* let the headline wrap naturally */
+  .hero__lead { font-size: 1.06rem; }
+  .hero__actions { gap: .7rem; }
+  .hero__actions .btn { flex: 1 1 100%; }   /* full-width, easy-to-tap CTAs */
+
+  /* Keep the brand lockup compact */
+  .brand__logo { height: 40px; }
+  .brand__text small { display: none; }
+}
+
+/* Extra-small phones */
+@media (max-width: 420px) {
+  .topbar__item:first-child { display: none; } /* drop the DC descriptor, keep phone + email */
+  .stats__grid { grid-template-columns: 1fr; }
+  .stat { border-right: 0; padding: 1.6rem 1rem; }
+  .school__actions .btn, .donate__actions .btn { flex: 1 1 100%; }
+  .story__team { width: 100%; }
+  .story__team li { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
